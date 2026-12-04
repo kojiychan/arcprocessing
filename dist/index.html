@@ -11,17 +11,30 @@
 <header><div class="wrap bar">
 <a class="brand" href="#main" aria-label="ARC Processing home"><img src="mark.svg" width="40" height="40" alt=""><span>ARC <small>Processing</small></span></a>
 <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#questions">FAQs</a></nav>
-<a class="btn nav-cta" href="#contact">Talk to our team</a>
+<a class="btn nav-cta" href="#contact">Check availability</a>
 </div></header>
 <main id="main">
-<section class="hero wrap">
-<div class="lead"><div class="eyebrow"><i></i> Contract mortgage processing</div>
-<h1>Your files,<br><em>in good hands.</em></h1>
-<p>Third-party processing for mortgage brokers and loan officers. We gather documents, track conditions, and coordinate closing so you can focus on your borrowers.</p>
-<div class="actions"><a class="btn" href="#contact">Discuss a file</a><a class="under" href="#services">Explore services</a></div>
+<section class="hero wrap" aria-labelledby="offer">
+<div class="lead"><div class="eyebrow"><i></i> For mortgage brokers &amp; loan officers</div>
+<h1 id="offer">Full-file processing.<br><em>$995 per file.</em></h1>
+<p>Hand off document follow-up, underwriting conditions, and closing coordination. You stay the point person for your borrower.</p>
+<div class="actions"><a class="btn mobile-inquiry" href="#contact">Check availability</a><a class="under" href="#services">See what’s included</a></div>
+<div class="study"><img src="house.webp" alt="" width="1400" height="905"></div>
 </div>
-<figure class="plate"><div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div><img src="house.webp" alt="Architectural drawing of a terraced two-story home" width="1400" height="905">
-<figcaption><span>Residential study</span><span>Perspective view</span></figcaption></figure>
+<div class="inquiry-card" id="contact">
+<div class="eyebrow"><i></i> Broker inquiries</div>
+<h2>Can ARC take my file?</h2>
+<p class="intro">Tell us where the property is. We’ll reply by email with coverage, availability, and how to get started.</p>
+<form id="inquiry" action="/api/inquiry" method="post">
+<label for="work-email">Work email</label><input id="work-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@brokerage.com">
+<label for="property-state">Property state</label><input id="property-state" name="state" maxlength="60" required placeholder="e.g. California">
+<div hidden aria-hidden="true"><label>Website<input name="website" autocomplete="off" tabindex="-1"></label></div>
+<details class="optional"><summary>Add a note (optional)</summary><label for="file-note">What would you like help with?</label><textarea id="file-note" name="details" rows="2" maxlength="800" placeholder="Loan type, target closing date, or a question"></textarea><p class="hint">Please leave out borrower names and financial details.</p></details>
+<button class="btn" type="submit">Check availability</button><p class="result" id="form-status" role="status"></p>
+</form>
+<div id="received" tabindex="-1" hidden><h3>Inquiry received.</h3><p></p></div>
+<p class="direct">Prefer email? <a href="mailto:team@arcprocessing.com">team@arcprocessing.com</a></p>
+</div>
 </section>
 <section id="services" class="services band"><div class="wrap">
 <div class="eyebrow"><i></i> Processing services</div>
@@ -31,15 +44,13 @@
 <article><div class="icon"><svg viewBox="0 0 32 32"><path d="M8 3h12l5 5v21H8zM20 3v6h5M12 14h9M12 19h9M12 24h5"/></svg></div><h3>Underwriting support</h3><p>We package the file for the lender, track conditions, and follow up on outstanding documents.</p></article>
 <article><div class="icon"><svg viewBox="0 0 32 32"><path d="m3 14 13-10 13 10M7 13v14h18V13M11 19l4 4 7-8"/></svg></div><h3>Closing coordination</h3><p>We follow up with the lender and settlement team and keep you informed about remaining closing items.</p></article>
 </div></div></section>
-<section class="wrap pricing" id="pricing"><div><div class="eyebrow"><i></i> Pricing</div><h2>A flat fee for<br>full-file processing.</h2><p>One price for setup, submission, condition tracking, and closing coordination. The lender makes the final underwriting decision.</p></div><div class="price-card"><span class="package">Full-file processing</span><p class="price">$995 <small>/ file</small></p><hr><a class="btn light" href="#contact">Discuss your file</a><a class="price-link" href="#contact" data-topic="Custom scope">Ask about a custom scope</a></div></section>
+<section class="wrap pricing" id="pricing"><div><div class="eyebrow"><i></i> Pricing</div><h2>A flat fee for<br>full-file processing.</h2><p>One price for setup, submission, condition tracking, and closing coordination. The lender makes the final underwriting decision.</p></div><div class="price-card"><span class="package">Full-file processing</span><p class="price">$995 <small>/ file</small></p><hr><a class="btn light" href="#contact">Check availability</a><a class="price-link" href="#contact" data-topic="Custom scope">Ask about a custom scope</a></div></section>
 <section id="questions" class="band"><div class="wrap faq"><div><div class="eyebrow"><i></i> FAQs</div><h2>Before you<br>send a file.</h2></div><div class="answers">
 <details><summary>Who can work with ARC?<b aria-hidden="true"></b></summary><p>Mortgage brokers and loan officers can reach out about contract processing. We confirm the engagement with your brokerage before the first handoff.</p></details>
 <details><summary>Can you process in my state?<b aria-hidden="true"></b></summary><p>Include the property state in your inquiry. We confirm third-party processing availability for that state before accepting a file. <a href="#contact" data-topic="State availability">Check availability</a></p></details>
 <details><summary>How does the first file handoff work?<b aria-hidden="true"></b></summary><p>Tell us the loan type, property state, and target closing date. We’ll confirm scope, timing, and how to share documents securely before you send borrower information.</p></details>
 <details><summary>Can I request help with part of a file?<b aria-hidden="true"></b></summary><p>Yes. Tell us which tasks you want help with and what your team will handle. We’ll confirm availability, scope, and a quote before work begins.</p></details>
 </div></div></section>
-<section class="wrap contact" id="contact"><div><div class="eyebrow"><i></i> Broker inquiries</div><h2>Let’s talk about<br><em>your next file.</em></h2><p>Call Koji directly or share a few details about the processing support you need.</p><a class="phone" href="tel:+19258728234">(925) 872-8234</a><a class="email" href="mailto:kchan@arc-mortgage.com">kchan@arc-mortgage.com</a></div>
-<form id="inquiry" action="mailto:kchan@arc-mortgage.com" method="post" enctype="text/plain"><label>Brokerage name<input required autocomplete="organization" name="Brokerage" placeholder="Your brokerage"></label><div class="fields"><label>Property state<input required name="State" placeholder="e.g. California"></label><label>Service<select name="Service"><option>Full-file processing</option><option>Custom scope</option><option>State availability</option></select></label></div><label>What do you need?<textarea name="Details" rows="3" placeholder="Loan type, timing, or questions"></textarea></label><p class="hint">Business inquiries only. Please leave out borrower information.</p><button class="btn" type="submit">Create email draft</button><p class="result" role="status"></p></form>
-</section></main>
+<section class="wrap closing"><div><div class="eyebrow"><i></i> Talk to ARC</div><h2>Have a file in mind?</h2><p>Check availability for your state or call Koji to discuss a closing deadline.</p></div><div><a class="btn" href="#contact">Check availability</a><a class="phone" href="tel:+19258728234">(925) 872-8234</a></div></section></main>
 <footer><div class="wrap foot"><a class="brand" href="#main"><img src="mark.svg" alt="" width="34" height="34"><span>ARC <small>Processing</small></span></a><span>ARC Mortgage, LLC · NMLS #2371887</span><a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/2371887">NMLS Consumer Access</a></div></footer>
 </body></html>
