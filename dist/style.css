@@ -103,7 +103,6 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 400; color: var(--green);
 .fee-amount { white-space: nowrap; color: var(--green); font: 400 clamp(2.7rem, 3.5vw, 3.8rem)/1 var(--serif); letter-spacing: -.065em; }
 .fee-amount span { font: italic 1.2rem var(--serif); letter-spacing: -.025em; }
 .fee p { border-left: 1px solid var(--rule); padding-left: clamp(1rem, 2vw, 2rem); font-size: .86rem; color: var(--muted); line-height: 1.45; }
-.mobile-action { display: none; }
 .intake { position: relative; isolation: isolate; padding: 2.45rem 1.65rem 1.3rem 1.55rem; width: 100%; max-width: 470px; margin-left: auto; scroll-margin: 12px; }
 .jacket { position: absolute; inset: .85rem 0 0; z-index: -2; border-radius: 3px; background: #315346; box-shadow: 2px 5px 8px #33332220; }
 .jacket::before { content: ""; position: absolute; top: -.85rem; left: 0; width: 48%; height: 1rem; background: inherit; clip-path: polygon(0 0, 91% 0, 100% 100%, 0 100%); border-radius: 3px 0 0 0; }
@@ -193,11 +192,9 @@ textarea { resize: vertical; min-height: 60px; }
   .brand-service { font-size: .66rem; }
   .nav-button { padding: .65rem .85rem; font-size: .82rem; }
   .opening { grid-template-columns: 1fr; gap: 1.85rem; padding-block: 2.4rem; }
-  h1 { font-size: clamp(2.9rem, 9.3vw, 4.75rem); }
+  h1 { font-size: clamp(2rem, 10.5vw, 4.75rem); }
   .opening-copy h1 { margin-block: .9rem; }
-  .wide-break { display: none; }
   .fee { margin-top: 1.2rem; padding-top: .8rem; }
-  .mobile-action { display: inline-flex; margin-top: 1.15rem; }
   .intake { margin: 0; max-width: none; padding: 2.05rem 1rem 1rem; }
   .jacket-label { left: 1rem; }
   .sheet { padding: 1.25rem; }
