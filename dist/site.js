@@ -12,6 +12,13 @@ for (const link of document.querySelectorAll('[data-topic]')) {
   });
 }
 
+for (const link of document.querySelectorAll('[data-plan]')) {
+  link.addEventListener('click', () => {
+    form.querySelector('details').open = true;
+    if (!details.value.trim()) details.value = `Interested in ${link.dataset.plan}.`;
+  });
+}
+
 let requestId = crypto.randomUUID();
 form.addEventListener('submit', async event => {
   event.preventDefault();
