@@ -1,50 +1,44 @@
 (() => {
-  const sequence = document.querySelector('.sequence');
-  const board = sequence.querySelector('.artboard');
-  const illustration = board.querySelector('.live-art');
-  const label = board.querySelector('.current-stage');
-  const steps = [...sequence.querySelectorAll('.stage')];
-  const desktopMotion = matchMedia('(min-width: 801px) and (min-height: 550px) and (prefers-reduced-motion: no-preference)');
-  const toggle = document.querySelector('.motion-toggle');
-  let stills = false;
-  let scheduled = 0;
-  let previous = -1;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hero: one orchestrated sequence. The example file moves from handoff to clear to close.
+  const tracker = document.querySelector('.tracker');
+  if (tracker) {
+    const art = tracker.querySelector('.arch-art');
+    const checks = [...tracker.querySelectorAll('.checks li')];
+    const setStage = n => { tracker.dataset.stage = n; art.dataset.stage = n; };
+    const steps = [
+      () => { checks[0].classList.add('done'); setStage(1); },
+      () => checks[1].classList.add('done'),
+      () => { checks[2].classList.add('done'); setStage(2); },
+      () => { checks[3].classList.add('done'); setStage(3); },
+      () => setStage(4)
+    ];
+    if (still) steps.forEach(step => step());
+    else steps.forEach((step, i) => setTimeout(step, 600 + i * 750));
+  }
+
+  // Process: the sticky arches follow whichever stage is in view.
+  const art = document.querySelector('.stage-art .arch-art');
+  const stages = [...document.querySelectorAll('.stage')];
+  if (!art || !stages.length) return;
+  const desktop = matchMedia('(min-width: 901px)');
+  let frame = 0;
+  let current = -1;
 
   function update() {
-    scheduled = 0;
-    if (!desktopMotion.matches || stills) return;
-    const threshold = window.innerHeight * 0.59;
-    let stage = 0;
-    for (const step of steps) {
-      const bounds = step.getBoundingClientRect();
-      if (bounds.top + bounds.height * 0.20 <= threshold) stage = Number(step.dataset.stage);
+    frame = 0;
+    if (!desktop.matches) return;
+    const line = innerHeight * 0.55;
+    let stage = 1;
+    for (const el of stages) {
+      if (el.getBoundingClientRect().top <= line) stage = Number(el.dataset.stage);
     }
-    if (stage === previous) return;
-    previous = stage;
-    illustration.setAttribute('data-file-stage', String(stage));
-    board.dataset.stage = String(stage);
-    label.textContent = stage ? steps[stage - 1].querySelector('.stage-type').textContent : 'Intake';
+    if (stage !== current) art.dataset.stage = current = stage;
   }
-
-  function schedule() {
-    if (!scheduled && desktopMotion.matches && !stills) scheduled = requestAnimationFrame(update);
-  }
-
-  function configure() {
-    toggle.hidden = !desktopMotion.matches;
-    document.documentElement.classList.toggle('motion-ready', desktopMotion.matches && !stills);
-    toggle.setAttribute('aria-pressed', String(stills));
-    previous = -1;
-    schedule();
-  }
-
-  toggle.addEventListener('click', () => {
-    stills = !stills;
-    configure();
-  });
-  desktopMotion.addEventListener('change', configure);
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  window.addEventListener('pageshow', configure);
-  configure();
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  desktop.addEventListener('change', schedule);
+  update();
 })();

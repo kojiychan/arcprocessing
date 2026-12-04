@@ -3,162 +3,252 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f3e9">
+  <meta name="theme-color" content="#0b231e">
   <meta name="description" content="ARC handles third-party mortgage processing for brokers and loan officers, from file handoff through closing coordination. Full-file processing is $995 per file.">
-  <title>ARC Processing — Mortgage processing from handoff to closing</title>
+  <title>ARC Processing | Third-party mortgage processing for brokers</title>
+  <meta property="og:title" content="ARC Processing">
+  <meta property="og:description" content="Third-party mortgage processing for brokers and loan officers. $995 per file, handoff to closing.">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <script defer src="/site.js"></script>
   <script defer src="/workflow.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast"><div class="wrap header-row">
-  <a class="wordmark" href="/" aria-label="ARC Processing home"><span class="brand-arc">ARC</span><span class="brand-service">Processing</span></a>
-  <nav aria-label="Main navigation"><a href="#services">The process</a><a href="#pricing">Pricing</a><a href="#questions">FAQs</a></nav>
-  <a class="button nav-button" href="#contact">Check availability</a>
-</div></header>
-<main id="main">
-  <section class="wrap opening" aria-labelledby="offer">
-    <div class="opening-copy">
-      <p class="overline"><span class="index-line"></span> Third-party mortgage processing</p>
-      <h1 id="offer">Mortgage processing<br class="wide-break"> from handoff<br> <em>to closing.</em></h1>
-      <p class="deck">You own the borrower relationship. We organize the file, follow up on missing documents, and track lender conditions through closing.</p>
-      <div class="fee" id="pricing">
-        <div class="fee-amount">$995<span> / file</span></div>
-        <p>Full-file processing for<br>brokers and loan officers.</p>
-      </div>
-    </div>
-    <div class="intake" id="contact">
-      <div class="jacket" aria-hidden="true"><span class="jacket-label">Broker inquiry</span></div>
-      <div class="sheet">
-        <svg class="clip" aria-hidden="true" viewBox="0 0 52 72" fill="none"><g transform="rotate(-13 25 34)"><path d="M32 16V52C32 67 12 68 12 52V9C12 -1 27 -1 27 9V49C27 57 18 57 18 50V17" stroke="#322f25" stroke-width="4.4" transform="translate(1 1)"/><path d="M32 16V52C32 67 12 68 12 52V9C12 -1 27 -1 27 9V49C27 57 18 57 18 50V17" stroke="#aaa38b" stroke-width="2.6"/><path d="M31 17V50M12.5 48V10" stroke="#f6f1da" stroke-width="1"/></g></svg>
-        <div class="form-title"><h2>Have a file in mind?</h2></div>
-        <p class="form-intro">Tell us the property state. We’ll email you about coverage, capacity, and the next steps.</p>
-        <form id="inquiry" action="/api/inquiry" method="post">
-          <label for="work-email">Work email</label><input id="work-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@brokerage.com">
-          <label for="property-state">Property state</label><input id="property-state" name="state" maxlength="60" required placeholder="e.g. California">
-          <div hidden><label>Website<input name="website" autocomplete="off" tabindex="-1"></label></div>
-          <details class="optional"><summary>Add a note <span>(optional)</span></summary><label for="file-note">What would you like help with?</label><textarea id="file-note" name="details" rows="2" maxlength="800" placeholder="Loan type, closing date, or a question"></textarea><p class="hint">Please leave out borrower names and financial details.</p></details>
-          <button class="button submit" type="submit">Check availability</button>
-          <p class="result" id="form-status" role="status"></p>
-        </form>
-        <div id="received" tabindex="-1" hidden><h3>Inquiry received.</h3><p></p></div>
-        <p class="direct">Prefer email? <a href="mailto:team@arcprocessing.com">team@arcprocessing.com</a></p>
-      </div>
-    </div>
-  </section>
 
-  <section class="workflow" id="services" aria-labelledby="process-title">
-    <div class="wrap">
-      <div class="process-heading"><div><p class="overline"><span class="index-line"></span> The process</p><h2 id="process-title">Inside the <em>loan file.</em></h2></div><button class="motion-toggle" type="button" hidden aria-pressed="false">Use still illustrations</button></div>
-      <div class="sequence">
-        <div class="artboard" aria-hidden="true">
-          <div class="art-rule"><span>Processing file</span><span class="current-stage">Handoff</span></div>
-          <svg class="packet-art live-art" viewBox="0 0 600 400" data-file-stage="0"><use href="#packet-scene"/></svg>
-          <div class="art-base"><span class="art-meter"><i></i><i></i><i></i></span></div>
-        </div>
-        <div class="stages">
-          <article class="stage" data-stage="1" id="handoff"><svg class="packet-art static-art" aria-hidden="true" viewBox="0 0 600 400" data-file-stage="1"><use href="#packet-scene"/></svg><p class="stage-type">Handoff</p><h3>Build the file.</h3><p>We review your handoff, flag missing documents, and organize the package for lender submission.</p></article>
-          <article class="stage" data-stage="2" id="underwriting"><svg class="packet-art static-art" aria-hidden="true" viewBox="0 0 600 400" data-file-stage="2"><use href="#packet-scene"/></svg><p class="stage-type">Underwriting</p><h3>Work the conditions.</h3><p>We track each lender condition, follow up for supporting documents, and send them back for the underwriter’s review.</p></article>
-          <article class="stage" data-stage="3" id="closing"><svg class="packet-art static-art" aria-hidden="true" viewBox="0 0 600 400" data-file-stage="3"><use href="#packet-scene"/></svg><p class="stage-type">Closing</p><h3>Coordinate the close.</h3><p>We confirm outstanding closing items with the lender and settlement team and keep you posted as your closing date approaches.</p></article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap questions" id="questions" aria-labelledby="faq-title">
-    <div class="faq-heading"><p class="overline"><span class="index-line"></span> Broker questions</p><h2 id="faq-title">Before the<br> <em>handoff.</em></h2></div>
-    <div class="answers">
-      <details><summary>Who works with my borrower?</summary><p>You remain the borrower’s loan officer and own the relationship. We agree on who handles document requests and updates with your brokerage before the first handoff.</p></details>
-      <details><summary>What does the $995 fee cover?</summary><p>File setup, lender submission, condition tracking, and closing coordination. The lender makes the underwriting decision. For help with only part of a file, <a href="#contact" data-topic="Custom scope">ask about a custom scope</a>.</p></details>
-      <details><summary>Can ARC process in my state?</summary><p>Send the property state with your inquiry. We confirm third-party processing coverage and capacity before accepting the file.</p></details>
-      <details><summary>How do I send my first file?</summary><p>Start with your work email and property state. If you have a closing date, add it in the optional note. We’ll confirm timing and secure delivery instructions before you share borrower documents.</p></details>
-    </div>
-  </section>
-
-  <section class="closing-band"><div class="wrap close-row"><div><h2>Let’s talk about <em>your file.</em></h2><p>Working toward a closing date? Call Koji at <a href="tel:+19258728234">(925) 872-8234</a>.</p></div><a class="button" href="#contact">Check availability</a></div></section>
-</main>
-<footer><div class="wrap footer-row"><a class="wordmark" href="/" aria-label="ARC Processing home"><span class="brand-arc">ARC</span><span class="brand-service">Processing</span></a><p>ARC Mortgage, LLC <span>·</span> NMLS #2371887</p><a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/2371887">NMLS Consumer Access</a></div></footer>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden;pointer-events:none">
-  <defs>
-    <pattern id="arc-packet-grain" width="7" height="7" patternUnits="userSpaceOnUse">
-      <path d="M1 1h1.2m2.5 3.6h.8" fill="none" stroke="#635a42" stroke-width=".65" opacity=".32"/>
-    </pattern>
-    <pattern id="arc-packet-binding" width="3" height="4" patternUnits="userSpaceOnUse">
-      <path d="m0 1.2 2.6 1.5" fill="none" stroke="#857954" stroke-width=".7"/>
-    </pattern>
-    <filter id="arc-packet-shadow" x="-35%" y="-55%" width="175%" height="220%">
-      <feGaussianBlur stdDeviation="10"/>
-    </filter>
-    <path id="arc-jacket-shape" d="M121 126q0-4 5-4h125l9-7q3-3 9-3h197q5 0 5 5v173q0 6-6 6H126q-5 0-5-5z"/>
-    <path id="arc-back-shape" d="M124 111q0-6 6-6h29l12-16q3-5 9-5h88q6 0 9 5l10 15h170q6 0 6 6v176q0 5-6 5H130q-6 0-6-5z"/>
-    <g id="arc-jacket-mark" fill="none" stroke="currentColor" stroke-width="1.8">
-      <path d="M0 30V15a15 15 0 0 1 30 0v15M5 30V15a10 10 0 0 1 20 0v15M10 30V15a5 5 0 0 1 10 0v15"/>
-    </g>
-  </defs>
-  <symbol id="packet-scene" viewBox="0 0 600 400">
-    <g transform="translate(299 201) rotate(-9) skewX(-6) translate(-299 -201)" stroke-linejoin="round">
-      <use href="#arc-jacket-shape" transform="translate(11 20)" fill="#0a1913" opacity=".45" filter="url(#arc-packet-shadow)"/>
-      <use href="#arc-back-shape" transform="translate(0 5)" fill="#86785b" stroke="#514c3b" stroke-width="1.4"/>
-      <use href="#arc-back-shape" fill="#d6c9a6" stroke="#a79a77" stroke-width="1.35"/>
-      <use href="#arc-back-shape" fill="url(#arc-packet-grain)"/>
-      <path d="M178 93h87" stroke="#918569" fill="none"/>
-      <path d="M134 276h321m-321 3h321m-321 3h321" fill="none" stroke="#ad9f7a" stroke-width="1"/>
-      <g class="pf-stack">
-        <path d="M137 114h313v172H137z" fill="#c6bfa9" stroke="#958e78"/>
-        <path d="M140 110h311v172H140z" fill="#fffdf0" stroke="#b6ad96"/>
-        <path d="M136 107h313v172H136z" fill="#ece9d8" stroke="#b2ab95"/>
-      </g>
-      <g class="pf-handoff">
-        <path d="M141 110h304v168H141z" fill="#756c55" opacity=".15" transform="translate(3 4)"/>
-        <path d="M141 110h304v168H141z" fill="#fffdf1" stroke="#aca791" stroke-width="1.4"/>
-        <path d="M155 121v143" stroke="#b7b6a1" fill="none"/>
-        <text x="170" y="148" fill="#273e31" font-family="Georgia,serif" font-size="25">Handoff checklist</text>
-        <g stroke="#8b9280" fill="none"><path d="M169 159h251M169 187h251M169 214h251M169 241h251"/><path d="M171 166h12v12h-12zm0 27h12v12h-12zm0 27h12v12h-12z"/></g>
-        <g fill="none" stroke="#48694d" stroke-width="1.8"><path d="m173 172 3 3 7-8m-10 32 3 3 7-8"/></g>
-        <g font-family="Arial,sans-serif" font-size="16" fill="#415446">
-          <text x="195" y="179">Application</text><text x="195" y="206">Income documents</text><text x="195" y="233">Property details</text>
-        </g>
-      </g>
-      <g class="pf-conditions">
-        <path d="M147 118h293l12 12v144H147z" transform="translate(3 5)" fill="#4e4e3c" opacity=".16"/>
-        <path d="M147 118h293l12 12v144H147z" fill="#f5f3e8" stroke="#aba791" stroke-width="1.35"/>
-        <path d="M440 118v12h12" fill="#d9d9c8" stroke="#aba791" stroke-width="1"/>
-        <path d="M160 130v132" fill="none" stroke="#bd7255" stroke-width="1"/>
-        <text x="175" y="156" fill="#283e32" font-family="Georgia,serif" font-size="26">Condition sheet</text>
-        <path d="M174 169h251m-251 36h251m-251 35h251" fill="none" stroke="#8d9885"/>
-        <g fill="none" stroke="#526951" stroke-width="1.4">
-          <path d="M177 180h14v14h-14zm0 35h14v14h-14z"/>
-          <path d="m179 186 4 4 8-10"/>
-        </g>
-        <g font-family="Arial,sans-serif" font-size="16" fill="#415446">
-          <text x="203" y="193">Documents received</text><text x="203" y="228">Submitted to lender</text>
-        </g>
-        <path class="pf-tick" d="m179 221 4 4 8-10" pathLength="1" fill="none" stroke="#95523b" stroke-width="2.5" stroke-linecap="round"/>
-      </g>
-      <g transform="translate(0 296)">
-        <g class="pf-cover"><g transform="translate(0 -296)">
-          <use href="#arc-jacket-shape" transform="translate(0 3)" fill="#ad9e79" stroke="#7e7257"/>
-          <use href="#arc-jacket-shape" fill="#e8d9b4" stroke="#b7a782" stroke-width="1.4"/>
-          <use href="#arc-jacket-shape" fill="url(#arc-packet-grain)"/>
-          <path d="M133 137h112l14-8h198v151H133z" fill="none" stroke="#a99a75" stroke-width="1"/>
-          <g transform="translate(151 147)" color="#42513e"><use href="#arc-jacket-mark"/></g>
-          <text x="150" y="219" fill="#293f32" font-family="Georgia,serif" font-size="38" letter-spacing="-1.3">Loan file</text>
-          <path d="M151 234h287" stroke="#a69b7b"/>
-          <text x="151" y="258" fill="#445641" font-family="Arial,sans-serif" font-size="14" letter-spacing="1.6">ARC PROCESSING</text>
-          <g class="pf-seal" transform="translate(0 0)">
-            <g transform="translate(374 175) rotate(-4)"><path d="M-41-17h96v30h-96z" fill="#fff4d5" stroke="#9b563c" stroke-width="1.8"/>
-              <text x="7" y="4" text-anchor="middle" fill="#8b4734" font-family="Arial,sans-serif" font-weight="600" font-size="16" letter-spacing="1.1">CLOSING</text>
-            </g>
-          </g>
-          <path d="M124 283h344v9H124z" fill="url(#arc-packet-binding)" opacity=".55"/>
-          <path d="M126 282h340m-340 11h340" stroke="#b1a480" fill="none"/>
-        </g></g>
-      </g>
-    </g>
-  </symbol>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="mark" viewBox="0 0 44 44"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M7 38V22a15 15 0 0 1 30 0v16M13 38V22a9 9 0 0 1 18 0v16M19 38V22a3 3 0 0 1 6 0v16"/></g></symbol>
 </svg>
 
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="wordmark" href="/" aria-label="ARC Processing home"><svg aria-hidden="true"><use href="#mark"/></svg><span>ARC <i>Processing</i></span></a>
+    <nav aria-label="Main navigation"><a href="#process">How it works</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
+    <a class="btn btn-light btn-sm" href="#contact">Check availability</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="offer">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Third-party processing for brokers and loan officers</p>
+        <h1 id="offer">We process the file. You keep the borrower.</h1>
+        <p class="lede">ARC organizes your loan file, follows up on missing documents, and works lender conditions until closing. One flat fee of $995 per file.</p>
+        <div class="hero-actions">
+          <a class="btn btn-brass" href="#contact">Check availability</a>
+          <a class="btn btn-ghost" href="#process">See how a file moves</a>
+        </div>
+      </div>
+
+      <figure class="tracker" aria-label="Example loan file moving from handoff to closing">
+        <svg viewBox="0 0 560 540" class="arch-art" data-stage="0" aria-hidden="true"><g class="track" fill="none">
+      <path d="M30 540V270a250 250 0 0 1 500 0v270"/>
+      <path d="M95 540V270a185 185 0 0 1 370 0v270"/>
+      <path d="M160 540V270a120 120 0 0 1 240 0v270"/>
+    </g>
+    <g class="fill" fill="none" stroke-linecap="round">
+      <path class="a3" pathLength="1" d="M30 540V270a250 250 0 0 1 500 0v270"/>
+      <path class="a2" pathLength="1" d="M95 540V270a185 185 0 0 1 370 0v270"/>
+      <path class="a1" pathLength="1" d="M160 540V270a120 120 0 0 1 240 0v270"/>
+    </g>
+    <g class="arch-labels" text-anchor="middle">
+      <text class="l3" x="280" y="54">Closing</text>
+      <text class="l2" x="280" y="119">Underwriting</text>
+      <text class="l1" x="280" y="184">Handoff</text>
+    </g></svg>
+        <div class="file-card" aria-hidden="true">
+          <div class="file-head">
+            <div><p class="file-title">Example loan file</p><p class="file-sub">Purchase, closing in 21 days</p></div>
+            <span class="status"><span class="status-a">In processing</span><span class="status-b">Clear to close</span></span>
+          </div>
+          <ol class="checks">
+            <li>Handoff reviewed, missing documents requested</li>
+            <li>Package submitted to the lender</li>
+            <li>Conditions returned for underwriter review</li>
+            <li>Closing items confirmed with settlement</li>
+          </ol>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="process-title">Three stages, from handoff to closing.</h2>
+        <p>Every file follows the same path, and you’re kept posted as it moves.</p>
+      </div>
+      <div class="sequence">
+        <div class="stage-art" aria-hidden="true"><svg viewBox="0 0 560 540" class="arch-art arch-light" data-stage="0"><g class="track" fill="none">
+      <path d="M30 540V270a250 250 0 0 1 500 0v270"/>
+      <path d="M95 540V270a185 185 0 0 1 370 0v270"/>
+      <path d="M160 540V270a120 120 0 0 1 240 0v270"/>
+    </g>
+    <g class="fill" fill="none" stroke-linecap="round">
+      <path class="a3" pathLength="1" d="M30 540V270a250 250 0 0 1 500 0v270"/>
+      <path class="a2" pathLength="1" d="M95 540V270a185 185 0 0 1 370 0v270"/>
+      <path class="a1" pathLength="1" d="M160 540V270a120 120 0 0 1 240 0v270"/>
+    </g>
+    <g class="arch-labels" text-anchor="middle">
+      <text class="l3" x="280" y="54">Closing</text>
+      <text class="l2" x="280" y="119">Underwriting</text>
+      <text class="l1" x="280" y="184">Handoff</text>
+    </g></svg></div>
+        <ol class="stages">
+          <li class="stage" data-stage="1">
+            <svg viewBox="0 0 560 540" class="mini arch-art arch-light" data-stage="1" aria-hidden="true"><g class="track" fill="none">
+      <path d="M30 540V270a250 250 0 0 1 500 0v270"/>
+      <path d="M95 540V270a185 185 0 0 1 370 0v270"/>
+      <path d="M160 540V270a120 120 0 0 1 240 0v270"/>
+    </g>
+    <g class="fill" fill="none" stroke-linecap="round">
+      <path class="a3" pathLength="1" d="M30 540V270a250 250 0 0 1 500 0v270"/>
+      <path class="a2" pathLength="1" d="M95 540V270a185 185 0 0 1 370 0v270"/>
+      <path class="a1" pathLength="1" d="M160 540V270a120 120 0 0 1 240 0v270"/>
+    </g>
+    <g class="arch-labels" text-anchor="middle">
+      <text class="l3" x="280" y="54">Closing</text>
+      <text class="l2" x="280" y="119">Underwriting</text>
+      <text class="l1" x="280" y="184">Handoff</text>
+    </g></svg>
+            <p class="stage-n">Stage 1 of 3 <span>Handoff</span></p>
+            <h3>Build the file.</h3>
+            <p>We review your handoff, flag what’s missing, and organize the package for lender submission.</p>
+          </li>
+          <li class="stage" data-stage="2">
+            <svg viewBox="0 0 560 540" class="mini arch-art arch-light" data-stage="2" aria-hidden="true"><g class="track" fill="none">
+      <path d="M30 540V270a250 250 0 0 1 500 0v270"/>
+      <path d="M95 540V270a185 185 0 0 1 370 0v270"/>
+      <path d="M160 540V270a120 120 0 0 1 240 0v270"/>
+    </g>
+    <g class="fill" fill="none" stroke-linecap="round">
+      <path class="a3" pathLength="1" d="M30 540V270a250 250 0 0 1 500 0v270"/>
+      <path class="a2" pathLength="1" d="M95 540V270a185 185 0 0 1 370 0v270"/>
+      <path class="a1" pathLength="1" d="M160 540V270a120 120 0 0 1 240 0v270"/>
+    </g>
+    <g class="arch-labels" text-anchor="middle">
+      <text class="l3" x="280" y="54">Closing</text>
+      <text class="l2" x="280" y="119">Underwriting</text>
+      <text class="l1" x="280" y="184">Handoff</text>
+    </g></svg>
+            <p class="stage-n">Stage 2 of 3 <span>Underwriting</span></p>
+            <h3>Work the conditions.</h3>
+            <p>We track each lender condition, follow up for supporting documents, and send them back for the underwriter’s review.</p>
+          </li>
+          <li class="stage" data-stage="3">
+            <svg viewBox="0 0 560 540" class="mini arch-art arch-light" data-stage="3" aria-hidden="true"><g class="track" fill="none">
+      <path d="M30 540V270a250 250 0 0 1 500 0v270"/>
+      <path d="M95 540V270a185 185 0 0 1 370 0v270"/>
+      <path d="M160 540V270a120 120 0 0 1 240 0v270"/>
+    </g>
+    <g class="fill" fill="none" stroke-linecap="round">
+      <path class="a3" pathLength="1" d="M30 540V270a250 250 0 0 1 500 0v270"/>
+      <path class="a2" pathLength="1" d="M95 540V270a185 185 0 0 1 370 0v270"/>
+      <path class="a1" pathLength="1" d="M160 540V270a120 120 0 0 1 240 0v270"/>
+    </g>
+    <g class="arch-labels" text-anchor="middle">
+      <text class="l3" x="280" y="54">Closing</text>
+      <text class="l2" x="280" y="119">Underwriting</text>
+      <text class="l1" x="280" y="184">Handoff</text>
+    </g></svg>
+            <p class="stage-n">Stage 3 of 3 <span>Closing</span></p>
+            <h3>Coordinate the close.</h3>
+            <p>We confirm outstanding closing items with the lender and settlement team, and keep you posted as your closing date approaches.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" aria-labelledby="split-title">
+    <div class="wrap">
+      <h2 id="split-title" class="split-title">A clear line between your work and ours.</h2>
+      <div class="split-grid">
+        <div class="side side-you">
+          <h3>You keep</h3>
+          <ul>
+            <li>The borrower relationship</li>
+            <li>Origination and loan advice</li>
+            <li>The final say on what you hand off</li>
+          </ul>
+        </div>
+        <div class="side side-arc">
+          <h3>ARC handles</h3>
+          <ul>
+            <li>File setup and organization</li>
+            <li>Follow-up on missing documents</li>
+            <li>Lender submission</li>
+            <li>Condition tracking through underwriting</li>
+            <li>Closing coordination with lender and settlement</li>
+          </ul>
+        </div>
+      </div>
+      <p class="split-note">Before the first handoff, we agree with your brokerage on who sends document requests and borrower updates. The lender makes the underwriting decision.</p>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing" aria-labelledby="price-title">
+    <div class="wrap price-grid">
+      <div class="price-figure">
+        <h2 id="price-title" class="visually-hidden">Pricing</h2>
+        <p class="price"><span class="cur">$</span>995</p>
+        <p class="price-unit">per file, full-file processing</p>
+      </div>
+      <div class="price-body">
+        <p class="price-lead">One flat price for the full file, from handoff through closing.</p>
+        <p>The fee covers file setup, lender submission, condition tracking, and closing coordination. Need help with only part of a file? <a href="#contact" data-topic="Custom scope">Ask about a custom scope</a>.</p>
+        <a class="btn btn-dark" href="#contact">Check availability</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="questions" id="questions" aria-labelledby="faq-title">
+    <div class="wrap q-grid">
+      <h2 id="faq-title">Questions brokers ask before the first handoff.</h2>
+      <div class="answers">
+        <details><summary>Who works with my borrower?</summary><p>You remain the borrower’s loan officer and own the relationship. We agree on who handles document requests and updates with your brokerage before the first handoff.</p></details>
+        <details><summary>What does the $995 fee cover?</summary><p>File setup, lender submission, condition tracking, and closing coordination. The lender makes the underwriting decision. For help with only part of a file, <a href="#contact" data-topic="Custom scope">ask about a custom scope</a>.</p></details>
+        <details><summary>Can ARC process in my state?</summary><p>Send the property state with your inquiry. We confirm third-party processing coverage and capacity before accepting the file.</p></details>
+        <details><summary>How do I send my first file?</summary><p>Start with your work email and property state. If you have a closing date, add it in the optional note. We’ll confirm timing and secure delivery instructions before you share borrower documents.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="contact-copy">
+        <h2 id="contact-title">Have a file in mind?</h2>
+        <p>Tell us the property state. We’ll email you about coverage, capacity, and next steps.</p>
+        <div class="reach">
+          <p>Working toward a closing date? Call Koji directly.</p>
+          <a class="reach-phone" href="tel:+19258728234">(925) 872-8234</a>
+          <a class="reach-mail" href="mailto:team@arcprocessing.com">team@arcprocessing.com</a>
+        </div>
+      </div>
+      <div class="form-panel">
+        <form id="inquiry" action="/api/inquiry" method="post">
+          <div class="field"><label for="work-email">Work email</label><input id="work-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@brokerage.com"></div>
+          <div class="field"><label for="property-state">Property state</label><input id="property-state" name="state" maxlength="60" required placeholder="California"></div>
+          <div hidden><label>Website<input name="website" autocomplete="off" tabindex="-1"></label></div>
+          <details class="optional"><summary>Add a note <span>(optional)</span></summary><div class="field"><label for="file-note">What would you like help with?</label><textarea id="file-note" name="details" rows="3" maxlength="800" placeholder="Loan type, closing date, or a question"></textarea><p class="hint">Leave out borrower names and financial details.</p></div></details>
+          <button class="btn btn-brass submit" type="submit">Check availability</button>
+          <p class="result" id="form-status" role="status"></p>
+        </form>
+        <div id="received" tabindex="-1" hidden><svg aria-hidden="true"><use href="#mark"/></svg><h3>Inquiry received.</h3><p></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="wordmark" href="/" aria-label="ARC Processing home"><svg aria-hidden="true"><use href="#mark"/></svg><span>ARC <i>Processing</i></span></a>
+    <p>ARC Mortgage, LLC, NMLS #2371887</p>
+    <a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/2371887">NMLS Consumer Access</a>
+  </div>
+</footer>
 </body>
 </html>
